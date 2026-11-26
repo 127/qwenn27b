@@ -1,0 +1,11 @@
+engine              case    prompt tok  first token s  prefill tok/s  gen tok/s
+llamacpp            short          137           0.50          276.4       16.0
+llamacpp            long          3118           8.11          384.3       16.0
+mlx                 short          138           0.42          330.1       17.7
+mlx                 long          3118           5.84          533.9       17.5
+
+mlx vs llamacpp:
+  short generation +11%
+  short prefill    +19%
+  long  generation +10%
+  long  prefill    +39%

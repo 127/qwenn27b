@@ -1,0 +1,89 @@
+{
+  "label": "mlx",
+  "url": "http://127.0.0.1:12345",
+  "model": null,
+  "runs": 3,
+  "max_tokens": 256,
+  "started": "2026-11-26 13:40:37",
+  "cases": {
+    "short": {
+      "prompt_tokens": 138,
+      "ttft_s": 0.4171055829999659,
+      "prefill_tps": 330.0852526843502,
+      "gen_tps": 17.718185074885252,
+      "completion_tokens_exact": true,
+      "runs": [
+        {
+          "prompt_tokens": 138,
+          "completion_tokens": 256,
+          "completion_tokens_exact": true,
+          "ttft_s": 0.42025391700008186,
+          "prefill_tps": 328.3729060399766,
+          "gen_tps": 17.532046124626262,
+          "total_s": 14.965047958000014,
+          "server_timings": null
+        },
+        {
+          "prompt_tokens": 137,
+          "completion_tokens": 256,
+          "completion_tokens_exact": true,
+          "ttft_s": 0.41504429199994775,
+          "prefill_tps": 330.0852526843502,
+          "gen_tps": 17.718185074885252,
+          "total_s": 14.80703754199999,
+          "server_timings": null
+        },
+        {
+          "prompt_tokens": 140,
+          "completion_tokens": 256,
+          "completion_tokens_exact": true,
+          "ttft_s": 0.4171055829999659,
+          "prefill_tps": 335.64643031884674,
+          "gen_tps": 17.781187426999132,
+          "total_s": 14.758105082999919,
+          "server_timings": null
+        }
+      ]
+    },
+    "long": {
+      "prompt_tokens": 3118,
+      "ttft_s": 5.840548750000039,
+      "prefill_tps": 533.853946514868,
+      "gen_tps": 17.50928794014563,
+      "completion_tokens_exact": true,
+      "runs": [
+        {
+          "prompt_tokens": 3118,
+          "completion_tokens": 256,
+          "completion_tokens_exact": true,
+          "ttft_s": 5.798213250000003,
+          "prefill_tps": 537.7518669221071,
+          "gen_tps": 17.50490351184229,
+          "total_s": 20.36556004099998,
+          "server_timings": null
+        },
+        {
+          "prompt_tokens": 3118,
+          "completion_tokens": 256,
+          "completion_tokens_exact": true,
+          "ttft_s": 5.848757624999962,
+          "prefill_tps": 533.1046693869487,
+          "gen_tps": 17.511471258362075,
+          "total_s": 20.410640875000013,
+          "server_timings": null
+        },
+        {
+          "prompt_tokens": 3118,
+          "completion_tokens": 256,
+          "completion_tokens_exact": true,
+          "ttft_s": 5.840548750000039,
+          "prefill_tps": 533.853946514868,
+          "gen_tps": 17.50928794014563,
+          "total_s": 20.40424779199998,
+          "server_timings": null
+        }
+      ]
+    }
+  },
+  "detected_engine": "not llama.cpp"
+}

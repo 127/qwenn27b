@@ -1,0 +1,21 @@
+# Article drafts
+articles/
+
+# Model weights (about 16 GB each) and Hugging Face download cache
+models/
+mlx/models/
+
+# llama.cpp binaries and their archive
+engine/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+mlx/.venv/
+
+# Logs from local runs
+*.log
+
+# macOS
+.DS_Store
