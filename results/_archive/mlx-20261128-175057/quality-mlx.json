@@ -1,0 +1,109 @@
+{
+  "label": "mlx",
+  "url": "http://127.0.0.1:12345",
+  "temperature": 0.6,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "tasks": {
+    "book-store": {
+      "passed": false,
+      "tests_passed": 1,
+      "note": "",
+      "tests_total": 20,
+      "seconds": 585.8922324999876,
+      "completion_tokens": 9779,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "bowling": {
+      "passed": true,
+      "tests_passed": 31,
+      "note": "",
+      "tests_total": 31,
+      "seconds": 442.1841526250064,
+      "completion_tokens": 7463,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "dominoes": {
+      "passed": false,
+      "tests_passed": 7,
+      "note": "",
+      "tests_total": 13,
+      "seconds": 188.55032441701042,
+      "completion_tokens": 3278,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "forth": {
+      "passed": false,
+      "tests_passed": 0,
+      "note": "",
+      "tests_total": 54,
+      "seconds": 292.89353720902,
+      "completion_tokens": 5027,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "go-counting": {
+      "passed": false,
+      "tests_passed": 0,
+      "note": "no code block in the answer",
+      "tests_total": 11,
+      "seconds": 183.71879495799658,
+      "completion_tokens": 3152,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "poker": {
+      "passed": false,
+      "tests_passed": 0,
+      "note": "answer cut off by the token limit",
+      "tests_total": 37,
+      "seconds": 1002.0072912079922,
+      "completion_tokens": 16384,
+      "finish_reason": "length",
+      "engine": "not llama.cpp"
+    },
+    "pov": {
+      "passed": false,
+      "tests_passed": 11,
+      "note": "",
+      "tests_total": 15,
+      "seconds": 522.8572137910232,
+      "completion_tokens": 8772,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "react": {
+      "passed": false,
+      "tests_passed": 2,
+      "note": "",
+      "tests_total": 14,
+      "seconds": 264.56756095797755,
+      "completion_tokens": 4593,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "sgf-parsing": {
+      "passed": true,
+      "tests_passed": 23,
+      "note": "",
+      "tests_total": 23,
+      "seconds": 695.2951852080005,
+      "completion_tokens": 11436,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "two-bucket": {
+      "passed": true,
+      "tests_passed": 9,
+      "note": "",
+      "tests_total": 9,
+      "seconds": 232.6705223749741,
+      "completion_tokens": 4012,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    }
+  }
+}

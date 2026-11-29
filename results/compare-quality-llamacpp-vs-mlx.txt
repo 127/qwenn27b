@@ -1,0 +1,19 @@
+task                            llamacpp                       mlx
+book-store         PASS try 2 20/20 7.6m    PASS try 2 20/20 10.3m
+bowling            PASS try 1 31/31 6.2m     PASS try 1 31/31 5.3m
+dominoes           PASS try 1 13/13 3.3m     PASS try 2 13/13 5.6m
+forth                   FAIL 52/54 10.3m            FAIL 0/54 7.6m
+go-counting               FAIL 0/11 3.9m           FAIL 0/11 19.2m
+poker              PASS try 1 37/37 9.0m    PASS try 2 37/37 18.6m
+pov                PASS try 2 15/15 4.5m     PASS try 2 15/15 7.2m
+react                     FAIL 7/14 6.7m           FAIL 7/14 11.5m
+sgf-parsing       PASS try 1 23/23 10.1m           FAIL 6/23 21.5m
+two-bucket           PASS try 1 9/9 4.1m       PASS try 1 9/9 4.4m
+SOLVED 1st try                      5/10                      2/10
+SOLVED total                        7/10                      6/10
+TIME                              66 min                   111 min
+
+Notes:
+  llamacpp / go-counting: solution failed to import
+  mlx / forth: tests timed out (60 s)
+  mlx / go-counting: solution failed to import

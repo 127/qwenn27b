@@ -1,0 +1,33 @@
+task                          llamacpp                     mlx
+book-store             FAIL 0/20 17.6m         FAIL 0/20 16.8m
+bowling                FAIL 0/31 18.0m         FAIL 0/31 16.9m
+dominoes               FAIL 0/13 18.0m         FAIL 0/13 16.7m
+forth                  FAIL 0/54 18.1m         FAIL 0/54 16.8m
+go-counting            FAIL 0/11 18.2m         FAIL 0/11 16.8m
+poker                  PASS 37/37 9.6m         FAIL 0/37 16.7m
+pov                    FAIL 0/15 18.1m         FAIL 0/15 16.8m
+react                  FAIL 0/14 18.1m         FAIL 0/14 16.7m
+sgf-parsing            FAIL 0/23 18.3m         FAIL 0/23 16.9m
+two-bucket              FAIL 0/9 18.2m          FAIL 0/9 16.9m
+SOLVED                    1/10 in 172m            0/10 in 168m
+
+Notes:
+  llamacpp / book-store: answer cut off by the token limit
+  llamacpp / bowling: answer cut off by the token limit
+  llamacpp / dominoes: answer cut off by the token limit
+  llamacpp / forth: answer cut off by the token limit
+  llamacpp / go-counting: answer cut off by the token limit
+  llamacpp / pov: answer cut off by the token limit
+  llamacpp / react: answer cut off by the token limit
+  llamacpp / sgf-parsing: answer cut off by the token limit
+  llamacpp / two-bucket: answer cut off by the token limit
+  mlx / book-store: answer cut off by the token limit
+  mlx / bowling: answer cut off by the token limit
+  mlx / dominoes: answer cut off by the token limit
+  mlx / forth: answer cut off by the token limit
+  mlx / go-counting: answer cut off by the token limit
+  mlx / poker: answer cut off by the token limit
+  mlx / pov: answer cut off by the token limit
+  mlx / react: answer cut off by the token limit
+  mlx / sgf-parsing: answer cut off by the token limit
+  mlx / two-bucket: answer cut off by the token limit

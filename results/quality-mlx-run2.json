@@ -1,0 +1,131 @@
+{
+  "label": "mlx-run2",
+  "method": "v2: two attempts, test output shown after the first",
+  "url": "http://127.0.0.1:12345",
+  "temperature": 0.6,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "attempts": 2,
+  "tasks": {
+    "book-store": {
+      "passed": false,
+      "solved_on_attempt": 0,
+      "first_try_tests_passed": 1,
+      "tests_passed": 8,
+      "tests_total": 20,
+      "note": "",
+      "seconds": 383.02260670802207,
+      "completion_tokens": 6536,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "bowling": {
+      "passed": true,
+      "solved_on_attempt": 1,
+      "first_try_tests_passed": 31,
+      "tests_passed": 31,
+      "tests_total": 31,
+      "note": "",
+      "seconds": 319.7521040000138,
+      "completion_tokens": 5471,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "dominoes": {
+      "passed": true,
+      "solved_on_attempt": 2,
+      "first_try_tests_passed": 7,
+      "tests_passed": 13,
+      "tests_total": 13,
+      "note": "",
+      "seconds": 277.23567766699125,
+      "completion_tokens": 4771,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "forth": {
+      "passed": false,
+      "solved_on_attempt": 0,
+      "first_try_tests_passed": 49,
+      "tests_passed": 52,
+      "tests_total": 54,
+      "note": "",
+      "seconds": 495.2864009999903,
+      "completion_tokens": 8439,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "go-counting": {
+      "passed": false,
+      "solved_on_attempt": 0,
+      "first_try_tests_passed": 0,
+      "tests_passed": 0,
+      "tests_total": 11,
+      "note": "solution failed to import",
+      "seconds": 1214.7575187509647,
+      "completion_tokens": 20024,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "poker": {
+      "passed": false,
+      "solved_on_attempt": 0,
+      "first_try_tests_passed": 0,
+      "tests_passed": 1,
+      "tests_total": 37,
+      "note": "",
+      "seconds": 1121.1977732499945,
+      "completion_tokens": 18554,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "pov": {
+      "passed": true,
+      "solved_on_attempt": 2,
+      "first_try_tests_passed": 11,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "note": "",
+      "seconds": 995.6217309169879,
+      "completion_tokens": 16277,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "react": {
+      "passed": false,
+      "solved_on_attempt": 0,
+      "first_try_tests_passed": 2,
+      "tests_passed": 7,
+      "tests_total": 14,
+      "note": "",
+      "seconds": 381.04321654196247,
+      "completion_tokens": 6578,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "sgf-parsing": {
+      "passed": false,
+      "solved_on_attempt": 0,
+      "first_try_tests_passed": 0,
+      "tests_passed": 5,
+      "tests_total": 23,
+      "note": "",
+      "seconds": 1627.7028952920227,
+      "completion_tokens": 26631,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    },
+    "two-bucket": {
+      "passed": true,
+      "solved_on_attempt": 1,
+      "first_try_tests_passed": 9,
+      "tests_passed": 9,
+      "tests_total": 9,
+      "note": "",
+      "seconds": 330.71945704100654,
+      "completion_tokens": 5661,
+      "finish_reason": "stop",
+      "engine": "not llama.cpp"
+    }
+  }
+}

@@ -5,9 +5,14 @@ For each engine in turn (llama.cpp, then MLX) it stops whatever holds the port,
 starts that engine's server, waits until it answers, runs quality.py, and stops
 the server. At the end it saves a comparison. Everything is logged.
 
+Each task gets two attempts (the model sees the test output after the first), at
+reasoning effort "medium". Expect roughly 1.5 to 2.5 hours per engine.
+
   python3 night.py                       # both engines
   python3 night.py --engines mlx         # only one
   python3 night.py --force               # redo tasks that already have results
+  python3 night.py --attempts 1          # single attempt, no second try
+  python3 night.py --tag run2            # a separate repeat run: results get the suffix -run2
 
 Before leaving the Mac:
   1. sudo sysctl iogpu.wired_limit_mb=20480      (needs your password, once per boot)
@@ -17,6 +22,7 @@ Before leaving the Mac:
 Results: results/quality-<engine>.json, results/compare-quality-*.txt
 Log:     results/night.log, results/night-<engine>-server.log
 A run is resumable: start it again and finished tasks are skipped.
+Results made with an older test method are moved to results/_archive/ automatically.
 """
 import argparse, json, os, signal, subprocess, sys, time, urllib.request
 
@@ -115,9 +121,26 @@ def start_server(engine):
     return None
 
 
-def run_engine(engine, force):
-    cmd = [sys.executable, os.path.join(HERE, "quality.py"), "run", "--label", engine,
-           "--url", URL, "--record-errors"]
+def label_of(engine, a):
+    return f"{engine}-{a.tag}" if a.tag else engine
+
+
+def summary(label):
+    try:
+        tasks = json.load(open(os.path.join(RESULTS, f"quality-{label}.json")))["tasks"].values()
+    except (OSError, ValueError, KeyError):
+        return "no results"
+    return "solved %d/%d (first try %d), %.0f min" % (
+        sum(1 for t in tasks if t["passed"]), len(tasks),
+        sum(1 for t in tasks if t.get("solved_on_attempt") == 1),
+        sum(t["seconds"] for t in tasks) / 60)
+
+
+def run_engine(engine, a):
+    force = a.force
+    cmd = [sys.executable, os.path.join(HERE, "quality.py"), "run", "--label", label_of(engine, a),
+           "--url", URL, "--record-errors", "--attempts", str(a.attempts),
+           "--reasoning-effort", a.reasoning_effort]
     for attempt in range(MAX_RESTARTS + 1):
         proc = start_server(engine)
         if proc is None:
@@ -126,7 +149,7 @@ def run_engine(engine, force):
         rc = subprocess.run(cmd + (["--force"] if force and attempt == 0 else [])).returncode
         stop_server(proc)
         if rc == 0:
-            log(f"{engine}: quality test finished")
+            log(f"{engine}: quality test finished: {summary(label_of(engine, a))}")
             return True
         log(f"{engine}: quality test stopped (code {rc}); the failed task is recorded, restarting")
     log(f"{engine}: giving up after {MAX_RESTARTS} restarts")
@@ -137,12 +160,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--engines", nargs="+", choices=list(ENGINES), default=["llamacpp", "mlx"])
     p.add_argument("--force", action="store_true", help="redo tasks that already have results")
+    p.add_argument("--tag", default="", help="suffix for result names, to keep repeat runs apart (e.g. run2)")
+    p.add_argument("--attempts", type=int, default=2, choices=[1, 2])
+    p.add_argument("--reasoning-effort", choices=["low", "medium", "xhigh", "off"], default="medium")
     a = p.parse_args()
     os.makedirs(RESULTS, exist_ok=True)
 
     awake = None
     try:    # keep the Mac awake for as long as this script lives
-        awake = subprocess.Popen(["caffeinate", "-dims", "-w", str(os.getpid())])
+        awake = subprocess.Popen(["caffeinate", "-ims", "-w", str(os.getpid())])   # display may sleep
     except OSError:
         pass
 
@@ -155,15 +181,15 @@ def main():
     except (OSError, ValueError):
         pass
 
-    log(f"night run started: engines {a.engines}")
+    log(f"night run started: engines {a.engines}" + (f", tag {a.tag}" if a.tag else ""))
     try:
         for engine in a.engines:
-            run_engine(engine, a.force)
+            run_engine(engine, a)
     except KeyboardInterrupt:
         log("interrupted by user")
     finally:
         free_port()
-        files = [os.path.join(RESULTS, f"quality-{e}.json") for e in ENGINES]
+        files = [os.path.join(RESULTS, f"quality-{label_of(e, a)}.json") for e in ENGINES]
         files = [f for f in files if os.path.exists(f)]
         if files:
             subprocess.run([sys.executable, os.path.join(HERE, "quality.py"), "compare"] + files)

@@ -122,11 +122,15 @@ python3 quality.py run --label mlx           # with ./mlx/start.command running
 python3 quality.py compare results/quality-llamacpp.json results/quality-mlx.json
 ```
 
-- Expect about 1 to 1.5 hours per engine: the model thinks for several minutes per task.
+- Expect roughly 1.5 to 2.5 hours per engine: the model thinks for several minutes per attempt.
 - A run can be interrupted and restarted; finished tasks are skipped (`--force` redoes them).
 - Grading runs the model's code on your Mac, in a temporary folder with a 60 s limit.
 - Full answers are saved in `results/quality-<label>/`.
-- One attempt per task, temperature 0.6, thinking on, up to 16384 output tokens.
+- Two attempts per task, as in the Aider benchmark: if the unit tests fail, the model sees
+  the test output once and may fix its answer. The table shows `PASS try 1` or `PASS try 2`.
+- Temperature 0.6, reasoning effort `medium`, up to 16384 output tokens per attempt.
+  The model's default effort, `xhigh`, used up the whole limit on thinking in 19 of 20 runs.
+- Results made with an older method are moved to `results/_archive/` automatically.
 
 Ten tasks only reveal a large gap. A difference of one or two tasks is noise,
 because answers are sampled and vary from run to run.
@@ -142,7 +146,7 @@ python3 night.py
 then does the same for MLX and saves `results/compare-quality-llamacpp-vs-mlx.txt`.
 It keeps the Mac awake (plug in the charger, keep the lid open), restarts a server that
 dies mid-run (that task counts as failed) and can be started again to resume.
-Worst case is about 3 hours per engine. Log: `results/night.log`.
+Expect roughly 1.5 to 2.5 hours per engine. Log: `results/night.log`.
 
 ## Engine settings
 
